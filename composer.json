@@ -1,0 +1,39 @@
+{
+    "name": "deron/codeigniter3-keycloak",
+    "description": "Move a CodeIgniter 3 app's logins to Keycloak SSO: a library, plus controller/config/migration stubs to copy into application/.",
+    "version": "1.0.0",
+    "type": "library",
+    "license": "proprietary",
+    "require": {
+        "php": "^8.1",
+        "deron/keycloak-php": "^1.0"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^10.5 || ^11.0 || ^12.0"
+    },
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../keycloak-php"
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "Deron\\CodeIgniter3Keycloak\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Deron\\CodeIgniter3Keycloak\\Tests\\": "tests/"
+        }
+    },
+    "bin": [
+        "bin/ci3-keycloak-install"
+    ],
+    "scripts": {
+        "test": "phpunit --bootstrap tests/bootstrap.php tests"
+    },
+    "config": {
+        "sort-packages": true
+    }
+}

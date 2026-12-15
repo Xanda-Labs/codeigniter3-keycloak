@@ -1,0 +1,36 @@
+#!/usr/bin/env php
+<?php
+// Copies the files CodeIgniter 3 can't load from vendor/ into the app:
+//   vendor/bin/ci3-keycloak-install [path/to/application]
+// Existing files are left alone.
+
+$app = rtrim($argv[1] ?? getcwd().'/application', '/');
+if (! is_dir($app.'/controllers')) {
+    fwrite(STDERR, "No CodeIgniter 3 application folder at {$app}\n");
+    exit(1);
+}
+
+$stubs = dirname(__DIR__).'/stubs';
+$files = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($stubs, FilesystemIterator::SKIP_DOTS));
+
+foreach ($files as $file) {
+    $target = $app.substr($file->getPathname(), strlen($stubs));
+    if (file_exists($target)) {
+        echo "kept     {$target}\n";
+        continue;
+    }
+    @mkdir(dirname($target), 0775, true);
+    copy($file->getPathname(), $target);
+    echo "created  {$target}\n";
+}
+
+echo <<<'TXT'
+
+Next:
+  config/routes.php     $route['auth/keycloak/(redirect|callback|logout)'] = 'keycloak/$1';
+  config/config.php     $config['composer_autoload'] = TRUE;   (or the path to vendor/autoload.php)
+  config/migration.php  $config['migration_enabled'] = TRUE; $config['migration_type'] = 'timestamp';
+  config/keycloak.php   client id and secret (or set KEYCLOAK_* environment variables)
+Then run the migration and: php index.php keycloak import_users dry-run
+
+TXT;
