@@ -3,7 +3,7 @@
     "description": "Move a CodeIgniter 3 app's logins to Keycloak SSO: a library, plus controller/config/migration stubs to copy into application/.",
     "version": "1.0.0",
     "type": "library",
-    "license": "proprietary",
+    "license": "MIT",
     "require": {
         "php": "^8.1",
         "deron/keycloak-php": "^1.0"
